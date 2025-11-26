@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RZHN Websites: Moderne, professionele websites met levering binnen 3 dagen. Zwart-wit-grijs thema, dark/light mode en volledige functionaliteit.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:title" content="RZHN Websites">
+<meta property="og:description" content="Professionele websites voor ondernemers. Levering binnen 3 dagen.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<title>RZHN Websites - Home</title></head>
+<body>
+<a class="skip-link" href="#main">Ga naar hoofdinhoud</a>
+<header class="header" role="banner">
+  <div class="brand" aria-label="Site naam">RZHN <span>Websites</span></div>
+  <nav class="nav" id="nav" aria-label="Hoofd navigatie">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="about.html">Over Ons</a>
+    <a href="services.html">Diensten</a>
+    <a href="order.html">Bestellen</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <button class="hamburger" aria-label="Open/sluit menu" aria-controls="nav" aria-expanded="false">☰</button>
+    <button class="mode-toggle" id="modeToggle" aria-label="Schakel donker/licht modus" title="Dark/Light">🌓</button>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-label="Intro">
+    <div class="hero-content">
+      <h1 class="title">Professionele Websites <span>voor Ondernemers</span></h1>
+      <p class="subtitle">Modern, snel en betaalbaar — <strong>geleverd binnen 3 dagen</strong>. Wij zorgen voor een strak zwart‑wit‑grijs design, duidelijke structuur en conversiegerichte CTA’s.</p>
+      <div class="cta-group">
+        <a href="order.html" class="btn primary">Bestel Nu</a>
+        <a href="services.html" class="btn secondary">Bekijk Diensten</a>
+      </div>
+      <p class="hero-note">Alle pakketten zijn <em>responsive</em>, SEO‑vriendelijk en makkelijk uit te breiden.</p>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Waarom RZHN">
+    <div class="grid">
+      <article class="card"><h3>Snelle oplevering</h3><p>Van intake tot live in 72 uur.</p></article>
+      <article class="card"><h3>Strak design</h3><p>Zwart‑wit‑grijs met subtiele accenten.</p></article>
+      <article class="card"><h3>Heldere teksten</h3><p>Professioneel geschreven content die overtuigt.</p></article>
+      <article class="card"><h3>Support</h3><p>We helpen je met updates en uitbreidingen.</p></article>
+    </div>
+  </section>
+
+  <section class="process" aria-label="Onze aanpak">
+    <h2>Onze aanpak</h2>
+    <ol class="steps">
+      <li><strong>Intake</strong> – We verzamelen jouw wensen en voorbeeldsites.</li>
+      <li><strong>Design</strong> – We maken een strak UI‑ontwerp met juiste hiërarchie.</li>
+      <li><strong>Build</strong> – We bouwen snel en testen op mobiel/desktop.</li>
+      <li><strong>Launch</strong> – Binnen 3 dagen staat je site live.</li>
+    </ol>
+  </section>
+
+  <section class="cta-wide">
+    <a class="btn primary" href="order.html">Start vandaag</a>
+    <a class="btn link" href="contact.html">Contact opnemen</a>
+  </section>
+</main>
+<footer class="footer" role="contentinfo">
+  <div class="footer-cols">
+    <section>
+      <h4>RZHN Websites</h4>
+      <p>Levering <strong>binnen 3 dagen</strong>. Wij bouwen moderne, snelle en professionele websites in een strak zwart‑wit‑grijs thema.</p>
+    </section>
+    <section>
+      <h4>Navigatie</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">Over Ons</a></li>
+        <li><a href="services.html">Diensten</a></li>
+        <li><a href="order.html">Bestellen</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </section>
+    <section>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:ghasemirazhan@gmail.com">ghasemirazhan@gmail.com</a></li>
+      </ul>
+    </section>
+  </div>
+  <p class="copy">&copy; 2025 RZHN Websites. Alle rechten voorbehouden.</p>
+</footer>
+<script>
+// Mobile nav toggle
+const btn = document.querySelector('.hamburger');
+const nav = document.getElementById('nav');
+btn.addEventListener('click', () => {
+  const expanded = btn.getAttribute('aria-expanded') === 'true';
+  btn.setAttribute('aria-expanded', (!expanded).toString());
+  nav.classList.toggle('open');
+});
+
+// Theme toggle with persistence
+const toggleBtn = document.getElementById('modeToggle');
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'dark') document.body.classList.add('dark');
+if (savedTheme === 'light') document.body.classList.remove('dark');
+
+toggleBtn.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  const isDark = document.body.classList.contains('dark');
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+});
+
+// Smooth scroll for internal links
+for (const a of document.querySelectorAll('a[href^="#"]')) {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RZHN Websites: Moderne, professionele websites met levering binnen 3 dagen. Zwart-wit-grijs thema, dark/light mode en volledige functionaliteit.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:title" content="RZHN Websites">
+<meta property="og:description" content="Professionele websites voor ondernemers. Levering binnen 3 dagen.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Diensten - RZHN Websites</title></head>
+<body>
+<a class="skip-link" href="#main">Ga naar hoofdinhoud</a>
+<header class="header" role="banner">
+  <div class="brand" aria-label="Site naam">RZHN <span>Websites</span></div>
+  <nav class="nav" id="nav" aria-label="Hoofd navigatie">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="about.html">Over Ons</a>
+    <a href="services.html">Diensten</a>
+    <a href="order.html">Bestellen</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <button class="hamburger" aria-label="Open/sluit menu" aria-controls="nav" aria-expanded="false">☰</button>
+    <button class="mode-toggle" id="modeToggle" aria-label="Schakel donker/licht modus" title="Dark/Light">🌓</button>
+  </div>
+</header>
+<main id="main" class="page">
+  <h1 class="title">Onze Diensten & Pakketten</h1>
+  <p class="lead">Kies het pakket dat precies past. Alle pakketten zijn uit te breiden met extra pagina’s, formulieren en functionaliteit.</p>
+
+  <section class="pricing">
+    <article class="price-card">
+      <h2>Basic Website</h2>
+      <p class="price">€74,99</p>
+      <ul>
+        <li>1 pagina</li>
+        <li>Design & layout</li>
+        <li>Bedrijfsinfo + contactformulier</li>
+        <li>Werkt op telefoon & PC</li>
+      </ul>
+      <div class="actions">
+        <a href="order-details.html?package=Basic" class="btn primary">Bestel Basic</a>
+        <a href="#basic-details" class="btn link">Bekijk details</a>
+      </div>
+    </article>
+
+    <article class="price-card">
+      <h2>Standard Website</h2>
+      <p class="price">€149,99</p>
+      <ul>
+        <li>3 pagina’s (Home, Over, Contact)</li>
+        <li>Mobiel geoptimaliseerd</li>
+      </ul>
+      <div class="actions">
+        <a href="order-details.html?package=Standard" class="btn primary">Bestel Standard</a>
+        <a href="#standard-details" class="btn link">Bekijk details</a>
+      </div>
+    </article>
+
+    <article class="price-card">
+      <h2>Premium Website</h2>
+      <p class="price">€249,99</p>
+      <ul>
+        <li>Tot 5 pagina’s</li>
+        <li>Booking systeem / menu / portfolio</li>
+        <li>Professionele teksten</li>
+        <li>Branding kleuren + layout</li>
+      </ul>
+      <div class="actions">
+        <a href="order-details.html?package=Premium" class="btn primary">Bestel Premium</a>
+        <a href="#premium-details" class="btn link">Bekijk details</a>
+      </div>
+    </article>
+  </section>
+
+  <section id="basic-details">
+    <h2>Basic details</h2>
+    <p class="body">Perfect voor starters: één overzichtelijke pagina die alles vertelt wat nodig is. Heldere secties, snelle laadtijd en direct contact.</p>
+  </section>
+  <section id="standard-details">
+    <h2>Standard details</h2>
+    <p class="body">Drie pagina’s geven structuur en diepte: Home, Over en Contact. Uit te breiden met diensten of portfolio.</p>
+  </section>
+  <section id="premium-details">
+    <h2>Premium details</h2>
+    <p class="body">Voor ambitieuze bedrijven: tot 5 pagina’s plus extra functies zoals booking, menu of portfolio. Inclusief professionele teksten en branding.</p>
+  </section>
+
+  <section class="cta-wide">
+    <a class="btn primary" href="order.html">Klaar om te starten</a>
+    <a class="btn secondary" href="contact.html">Stel een vraag</a>
+  </section>
+</main>
+<footer class="footer" role="contentinfo">
+  <div class="footer-cols">
+    <section>
+      <h4>RZHN Websites</h4>
+      <p>Levering <strong>binnen 3 dagen</strong>. Wij bouwen moderne, snelle en professionele websites in een strak zwart‑wit‑grijs thema.</p>
+    </section>
+    <section>
+      <h4>Navigatie</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">Over Ons</a></li>
+        <li><a href="services.html">Diensten</a></li>
+        <li><a href="order.html">Bestellen</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </section>
+    <section>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:ghasemirazhan@gmail.com">ghasemirazhan@gmail.com</a></li>
+      </ul>
+    </section>
+  </div>
+  <p class="copy">&copy; 2025 RZHN Websites. Alle rechten voorbehouden.</p>
+</footer>
+<script>
+// Mobile nav toggle
+const btn = document.querySelector('.hamburger');
+const nav = document.getElementById('nav');
+btn.addEventListener('click', () => {
+  const expanded = btn.getAttribute('aria-expanded') === 'true';
+  btn.setAttribute('aria-expanded', (!expanded).toString());
+  nav.classList.toggle('open');
+});
+
+// Theme toggle with persistence
+const toggleBtn = document.getElementById('modeToggle');
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'dark') document.body.classList.add('dark');
+if (savedTheme === 'light') document.body.classList.remove('dark');
+
+toggleBtn.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  const isDark = document.body.classList.contains('dark');
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+});
+
+// Smooth scroll for internal links
+for (const a of document.querySelectorAll('a[href^="#"]')) {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  });
+}
+</script>
+</body>
+</html>
